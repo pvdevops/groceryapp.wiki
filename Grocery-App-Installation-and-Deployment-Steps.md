@@ -40,12 +40,12 @@ http://52.7.198.214:8080/GroceryApp/getitems/1001
 
 GIT commands
 -------------------------
-cd C:\MyProjects\GroceryApp
-git init .
-git add -A
-git commit -m "Updated version"
-git remote add origin https://github.com/pvdevops/groceryapp.git
-git push -u origin master
+  cd C:\MyProjects\GroceryApp
+  git init .
+  git add -A
+  git commit -m "Updated version"
+  git remote add origin https://github.com/pvdevops/groceryapp.git
+  git push -u origin master
 
 
 Credentials on to the box 52.7.198.214
