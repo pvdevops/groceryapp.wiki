@@ -1,33 +1,42 @@
-
-Login to the 64 bit Amazon Linux instance. For the security group you need to add a "Custom TCP Rule" for 8080 port and 3306 port (mysql) to allow traffic from 0.0.0.0/0
-
+Login to Amazon Linux Instance from putty
+-----------------------------------------
+Login to the 64 bit Amazon Linux instance. For the security group you need to add a "Custom TCP Rule" for 8080 port and 3306 port (mysql) to allow traffic.
 Generate an Elastic IP and assign it to your instance where you want to deploy.
 
 Install jdk 1.8
+----------------
    yum install java-1.8.0
    alternatives --config java   (choose the number for the jdk-1.8.0)
 
 Install tomcat 8 
+-----------------
     yum install tomcat8 tomcat8-webapps tomcat8-admin-webapps
-    service tomcat8 start 
-    service tomcat8 status
+    service tomcat8 start /* To start the server */
+    service tomcat8 status /* To check status of the server */
     service tomcat8 stop  /* To stop the server */
-    Go to http://<ElasticIP:8080/  ex: http://52.7.198.214:8080/ It should show the tomcat home page.
+    service tomcat8 restart /* To restart the server */
+    Go to http://<ElasticIP>:8080/  
+       ex: http://52.7.198.214:8080/ It should show the tomcat home page.
     
     Note: you need to upload your .war file at /usr/share/tomcat8/webapps/
-             and then restart tomcat - service tomcat8 restart to deploy the war.
+             and then restart tomcat to deploy the war:
+             service tomcat8 restart 
 
-Mysql
+MYSQL installation
+---------------------
    yum install mysql mysql-server
-   service mysqld start
-   initially the user id root has no password. So you can login by just typing mysql on command prompt. Below are steps to update the root password. 
-   shell> mysql -u root
-mysql> UPDATE mysql.user SET Password = PASSWORD('new_password')
-    ->     WHERE User = 'root';
-mysql> FLUSH PRIVILEGES;
    add port=3306 under [mysqld]section in /etc/my.cnf
-
-
+   service mysqld start
+   Note: initially the user id root has no password. So you can login by just typing mysql on command prompt. 
+   Below are steps to update the root password. 
+   shell> mysql -u root
+   mysql> UPDATE mysql.user SET Password = PASSWORD('new_password') WHERE User = 'root';
+   mysql> FLUSH PRIVILEGES;
+   
+Rest APIs
+---------------
+http://52.7.198.214:8080/GroceryApp/getitems/1000
+http://52.7.198.214:8080/GroceryApp/getitems/1001
 
 GIT commands
 -------------------------
