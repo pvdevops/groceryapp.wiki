@@ -5,8 +5,8 @@ Generate an Elastic IP and assign it to your instance where you want to deploy.
 
 Install jdk 1.8
 ----------------
-   yum install java-1.8.0
-   alternatives --config java   (choose the number for the jdk-1.8.0)
+    yum install java-1.8.0
+    alternatives --config java   (choose the number for the jdk-1.8.0)
 
 Install tomcat 8 
 -----------------
