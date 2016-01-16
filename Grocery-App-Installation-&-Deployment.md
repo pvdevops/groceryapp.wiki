@@ -71,12 +71,22 @@ Rest APIs
 
 GIT commands
 -------------------------
-    cd C:\MyProjects\GroceryApp
+    cd /c/Myprojects/GroceryApp
     git init .
     git add -A
     git commit -m "Updated version"
     git remote add origin https://github.com/pvdevops/groceryapp.git
     git push -u origin master
+
+
+HTTP Status Codes
+-----------------
+    http://www.restapitutorial.com/httpstatuscodes.html
+
+JAX-RS ResponseStatus values
+-----------------------------
+    javax.ws.rs.core.Response.Status 
+    http://docs.oracle.com/javaee/6/api/javax/ws/rs/core/Response.Status.html
 
 
 Credentials on to the box 52.7.198.214
