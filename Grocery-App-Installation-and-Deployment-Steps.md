@@ -24,15 +24,38 @@ Install tomcat 8
 
 MYSQL installation
 ---------------------
-   yum install mysql mysql-server
-   add port=3306 under [mysqld]section in /etc/my.cnf
-   service mysqld start
-   Note: initially the user id root has no password. So you can login by just typing mysql on command prompt. 
-   Below are steps to update the root password. 
-   shell> mysql -u root
-   mysql> UPDATE mysql.user SET Password = PASSWORD('new_password') WHERE User = 'root';
-   mysql> FLUSH PRIVILEGES;
-   
+    yum install mysql mysql-server
+    add port=3306 under [mysqld]section in /etc/my.cnf
+    service mysqld start
+    Note: initially the user id root has no password. So you can login by just typing mysql on command prompt. 
+    Below are steps to update the root password. 
+    shell> mysql -u root
+    mysql> UPDATE mysql.user SET Password = PASSWORD('new_password') WHERE User = 'root';
+    mysql> FLUSH PRIVILEGES;
+  
+SQL Dump and Commands
+----------------------
+    user id - root
+    password - new_password
+    
+    CREATE DATABASE IF NOT EXISTS `groceryappdb`;
+    use groceryappdb;
+
+    DROP TABLE IF EXISTS `item`;
+
+    CREATE TABLE `item` (
+          `id` bigint(20) NOT NULL AUTO_INCREMENT,
+          `itemname` varchar(255) DEFAULT 'misc',
+          `price` tinyint(1) DEFAULT 0,
+
+         PRIMARY KEY (`id`)
+    );
+
+    insert into item values ('1000', 'spinash', '10.00');
+    insert into item values ('1001', 'tomatoes', '20.00');
+    commit;
+    select * from item;
+ 
 Rest APIs
 ---------------
 http://52.7.198.214:8080/GroceryApp/getitems/1000
