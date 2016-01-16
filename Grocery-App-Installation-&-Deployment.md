@@ -38,18 +38,19 @@ SQL Dump and Commands
     user id - root
     password - new_password
     
+    DROP DATABASE IF EXISTS `groceryappdb`;
     CREATE DATABASE IF NOT EXISTS `groceryappdb`;
     use groceryappdb;
 
     DROP TABLE IF EXISTS `item`;
 
     CREATE TABLE `item` (
-          `id` bigint(20) NOT NULL AUTO_INCREMENT,
-          `itemname` varchar(255) DEFAULT 'misc',
-          `price` tinyint(1) DEFAULT 0,
+      `id` bigint(20) NOT NULL AUTO_INCREMENT,
+      `itemname` varchar(255) DEFAULT 'misc' unique,
+      `price` tinyint(1) DEFAULT 0,
 
-         PRIMARY KEY (`id`)
-    );
+      PRIMARY KEY (`id`)
+     ) AUTO_INCREMENT = 1001;
 
     insert into item values ('1000', 'spinash', '10.00');
     insert into item values ('1001', 'tomatoes', '20.00');
@@ -58,8 +59,15 @@ SQL Dump and Commands
  
 Rest APIs
 ---------------
-http://52.7.198.214:8080/GroceryApp/getitems/1000
-http://52.7.198.214:8080/GroceryApp/getitems/1001
+     http://52.7.198.214:8080/GroceryApp/getitems/1000
+     http://52.7.198.214:8080/GroceryApp/getitems/1001
+
+     http://52.7.198.214:8080/GroceryApp/itemservice/getitem/1001
+     http://52.7.198.214:8080/GroceryApp/itemservice/putitem
+        {
+           "itemName": "potatoes",
+           "price": 15
+        }
 
 GIT commands
 -------------------------
