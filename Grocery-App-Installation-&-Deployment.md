@@ -18,10 +18,6 @@ Install tomcat 8
     Go to http://<ElasticIP>:8080/  
        ex: http://52.7.198.214:8080/ It should show the tomcat home page.
     
-    Note: you need to upload your .war file at /usr/share/tomcat8/webapps/
-             and then restart tomcat to deploy the war:
-             service tomcat8 restart 
-
 MYSQL installation
 ---------------------
     yum install mysql mysql-server
@@ -32,7 +28,14 @@ MYSQL installation
     shell> mysql -u root
     mysql> UPDATE mysql.user SET Password = PASSWORD('new_password') WHERE User = 'root';
     mysql> FLUSH PRIVILEGES;
-  
+
+Deploying .war file
+-------------------
+    1) Copy the .war file on to tomcat8 server at location - /usr/share/tomcat8/webapps/
+    2) Restart tomcat to deploy the war - service tomcat8 restart
+    ) Check http://52.7.198.214:8080/ shows the Tomcat home page
+    4) You are all set now !
+
 SQL Dump and Commands
 ----------------------
     user id - root
@@ -46,28 +49,37 @@ SQL Dump and Commands
 
     CREATE TABLE `item` (
       `id` bigint(20) NOT NULL AUTO_INCREMENT,
-      `itemname` varchar(255) DEFAULT 'misc' unique,
+      `itemname` varchar(255) NOT NULL DEFAULT 'misc' unique,
       `price` tinyint(1) DEFAULT 0,
 
       PRIMARY KEY (`id`)
      ) AUTO_INCREMENT = 1001;
 
-    insert into item values ('1000', 'spinash', '10.00');
-    insert into item values ('1001', 'tomatoes', '20.00');
-    commit;
     select * from item;
  
-Rest APIs
+REST APIs
 ---------------
-     http://52.7.198.214:8080/GroceryApp/getitems/1000
-     http://52.7.198.214:8080/GroceryApp/getitems/1001
-
+     GET: /* Fetches items by item ID */
+     http://52.7.198.214:8080/GroceryApp/itemservice   /* Gives all items */
      http://52.7.198.214:8080/GroceryApp/itemservice/getitem/1001
+     http://52.7.198.214:8080/GroceryApp/itemservice/getitem/1002
+
+     POST: /* Inserts a new item passed as JSON format in the BODY */
      http://52.7.198.214:8080/GroceryApp/itemservice/putitem
         {
            "itemName": "potatoes",
-           "price": 15
+           "price": "20"
         }
+
+     PUT: /* Updates an existing item with the values passed as JSON format in the BODY */
+     http://52.7.198.214:8080/GroceryApp/itemservice/updateitem/spinash
+        {
+           "itemName": "spinashz",
+           "price": "35"
+        }
+
+     DELETE: /* Deletes an existing item */
+     http://52.7.198.214:8080/GroceryApp/itemservice/deleteitem/spinashz
 
 GIT commands
 -------------------------
