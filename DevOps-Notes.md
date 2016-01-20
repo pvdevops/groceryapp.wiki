@@ -1432,6 +1432,26 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
   docker load -i /tmp/myimage.tar  /* extract the tar file in to an image */
   docker images
 
+  docker stop <container id> /* sends STOP signal to PID 1 running on the container
+                                the /bin/bash that is ran initially gets PID1 */
+
+  /var/lib/docker/containers/   has the list of containers currently on the host
+  docker rm <container id> /* can not remove a running container. stop and then rm. or use rm -f for force kill.
+                              once rm is successful the file under /var/lib/docker/containers/ will be removed too */
+  docker top <container id> 
+
+  docker inspect /* can show containers pid - docker insect | grep pid */
+  nsenter -mnpuit <pid> /bin/bash 
+  docker-enter <container id>
+  docker -exec -it <container id> /bin/bash  /* recommended way to get a terminal inside container */
+  docker run -v /usr/local/bin:/target jetazzo/nsenter /* installs nsenter and puts the exe under /usr/local/bin */
+
+Dockerfile - Contains instructions to build an image  
+  docker build -t helloworld:0.1 /* <path of the dir where Dockerfile is located>. -t is to tag the image */
+  docker images --tree 
+  docker history <image id>
+  docker run hellowworld:0.1
+  
 
 Docker Components - Docker Engines, Images, Containers, Registries & Repositories
 Docket registry - hub.docker.com
