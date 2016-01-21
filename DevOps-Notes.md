@@ -1445,14 +1445,29 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
   docker-enter <container id>
   docker -exec -it <container id> /bin/bash  /* recommended way to get a terminal inside container */
   docker run -v /usr/local/bin:/target jetazzo/nsenter /* installs nsenter and puts the exe under /usr/local/bin */
-
-Dockerfile - Contains instructions to build an image  
-  docker build -t helloworld:0.1 /* <path of the dir where Dockerfile is located>. -t is to tag the image */
+  
+ Dockerfile - Contains instructions to build an image  
+  docker build -t helloworld:0.1 <path of the dir where Dockerfile is located> /* -t is to tag the image  */
   docker images --tree 
   docker history <image id>
   docker run hellowworld:0.1
-  
+  docker tag <image id> <repositoryname>:<tag> ex: npoulton/helloworld:1.0
+  docker push npoulton/helloworld:1.0 
+  docker rm <container id> /* deletes containers first */
+  docker rmi <image id> /* deletes image */
+  docker pull npoulton/hellowworld:1.0
+  Note: Each instruction in docker file adds a new layer to the image being built.
 
+  
+  
+ Registries
+   Registries have repositories
+   docker run -d -p 5000:5000 registry /* running a container */ 
+   docker tag <image id> debian8.docker.course:5000/priv-test   /* debian8.docker.course is DNS name of the host where registry container is running using the above command. priv-test is the repository name */
+   Note: /etc/default/docker  DOCKER_OPTS="--insecure-registry debian8.docker.course:5000"
+   docker run -d debian8.docker.course:5000/priv-test
+
+   
 Docker Components - Docker Engines, Images, Containers, Registries & Repositories
 Docket registry - hub.docker.com
 
