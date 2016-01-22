@@ -1478,7 +1478,11 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
    docker rm -v <container> /* deletes the volume in a container. Deleting just a container does not delete the volume */
    docker stop voltainer; docker rm -v voltainer
        
-   
+ Docker Networking
+   docker0 - network interface like eth0 which acts like a switch (software) 
+   yum install bridge-utils
+   brctl show docker0 
+     
   
  Registries
    Registries have repositories
