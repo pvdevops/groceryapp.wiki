@@ -1455,10 +1455,30 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
   docker push npoulton/helloworld:1.0 
   docker rm <container id> /* deletes containers first */
   docker rmi <image id> /* deletes image */
+  docker logs -f <container name>  /* acts like tail command */
   docker pull npoulton/hellowworld:1.0
   Note: Each instruction in docker file adds a new layer to the image being built.
+  RUN  - Built time instruction, Adds layers to image, Used to install apps
+  CMD  - Runtime instruction. Run commands in containers at launch time. Similar to docker run <args> /bin/bash
+         Shell form - All commands are prepended by /bin/sh -c ex: echo $var1
+         *Exec form - JSON array style ["command", "arg1"]. No need of shell.
+  ENTRYPOINT - Similar to CMD command. ex: ENTRYPOINT echo. 
+               When you run docker run <args> Hello there - The Hello there is passed as an argument to the echo command.
+               These arguments are passed to CMD too in EXEC form.
+  ENV - var=value. 
+  VOLUME /data
 
-  
+ Docker Volume
+   docker volume create, ls, rm commands
+   docker run -it -v /test-vol --name=voltainer ubuntu:15.04 /bin/bash 
+                /* creates test-vol directory under / of container */
+   docker inspect voltainer - shows the dir being stored under /var/lib/docker/vfs/dir/<hugestring mapping test-vol dir>/
+   docker run -it --volumes-from=voltainer ubuntu:15.04 /bin/bash
+   docker run -v /data:/data  /* mounts data dir form host to mount point inside of a container */
+   docker rm -v <container> /* deletes the volume in a container. Deleting just a container does not delete the volume */
+   docker stop voltainer; docker rm -v voltainer
+       
+   
   
  Registries
    Registries have repositories
@@ -1521,7 +1541,7 @@ docker build -t ouruser/sinatra:v2 . /* Build an image from a Dockerfile */
 *DockerFile will have below instructions:
    FROM ubuntu:<tag> /* one per image */
    MAINTAINER publisher_name
-   RUN [...JSON...] /* runs the command & commits the image */
+   RUN [...JSON...] /* runs the command & commits the image. creates a layer. */
    CMD [...JSON... ] /* can be only one per docker file */
    LABEL [...JSON... ] /* Metadata to a file. Key/Value pairs */
    EXPOSE [<port>...]
