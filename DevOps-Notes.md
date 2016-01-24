@@ -1468,6 +1468,12 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
   ENV - var=value. 
   VOLUME /data
 
+   docker run --rm \    /* builds a maven project without installing maven in the host */
+              -v $(pwd):/project \
+              -w /project \
+              --entrypoint mvn \
+              maven:3.3.3-jdk-8 clean install
+
  Docker Volume
    docker volume create, ls, rm commands
    docker run -it -v /test-vol --name=voltainer ubuntu:15.04 /bin/bash 
@@ -1477,16 +1483,33 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
    docker run -v /data:/data  /* mounts data dir form host to mount point inside of a container */
    docker rm -v <container> /* deletes the volume in a container. Deleting just a container does not delete the volume */
    docker stop voltainer; docker rm -v voltainer
-       
+   Docker Volume Containers 
+          docker create -v /dbdata --name dbdata training/postgres /bin/true
+          docker run -d --volumes-from dbdata --name db1 training/postgres 
+
+    
  Docker Networking
-   docker0 - network interface like eth0 which acts like a switch (software) 
+   docker0 - network interface like eth0 which acts like a switch (software). Its like bridge. 
    yum install bridge-utils
    brctl show docker0 
-     
-  
+   every container automatically gets an interface attached to the docker0 bridge
+   /var/lib/docker/containers/<containerId>/hosts & resolv.conf (copy of host)  
+   docker run -d -p <host ipaddress>:5003:80/tcp --name=web1 apache-img
+
+   Links - For communication b/w containers only.
+    docker run --name=rcvr --link=src:alias-src it ubuntu:15.04 /bin/bash
+
+  Docker Logging
+    docker -d -l debug &
+    /etc/default/docker - add DOCKER_OPTS="--log-level=fatal --bip=150.150.0.1/24 --icc=true--iptables=false"
+    docker logs <containername>
+    ip link del docker0
+    iptables -L -v
+
+
  Registries
    Registries have repositories
-   docker run -d -p 5000:5000 registry /* running a container */ 
+   docker run -d -p 5000:5000 --name registry_container registry:2 /* running the registrycontainer */ 
    docker tag <image id> debian8.docker.course:5000/priv-test   /* debian8.docker.course is DNS name of the host where registry container is running using the above command. priv-test is the repository name */
    Note: /etc/default/docker  DOCKER_OPTS="--insecure-registry debian8.docker.course:5000"
    docker run -d debian8.docker.course:5000/priv-test
