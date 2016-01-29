@@ -1514,6 +1514,12 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
    Note: /etc/default/docker  DOCKER_OPTS="--insecure-registry debian8.docker.course:5000"
    docker run -d debian8.docker.course:5000/priv-test
 
+ *Docker Hands-On
+
+    docker pull tomcat:8-jre8
+    docker run -it --rm -p 80:8080 tomcat:8-jre8
+    
+    
    
 Docker Components - Docker Engines, Images, Containers, Registries & Repositories
 Docket registry - hub.docker.com
