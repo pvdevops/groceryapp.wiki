@@ -1517,9 +1517,15 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
  *Docker Hands-On
 
     docker pull tomcat:8-jre8
+    docker build -t dockertest-app:0.1 .  
     docker run -it --rm -p 80:8080 tomcat:8-jre8
+    docker run -d -p 80:8080 --name apachetest dockertest-app:0.1
+ 
+
+    docker exec -it <containerId> bash
+    docker run --rm -v /var/run/docker.sock:/var/run/docker.sock nate/dockviz images -t  /* images tree */
     
-    
+
    
 Docker Components - Docker Engines, Images, Containers, Registries & Repositories
 Docket registry - hub.docker.com
