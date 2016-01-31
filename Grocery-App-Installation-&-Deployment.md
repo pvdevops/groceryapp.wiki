@@ -101,6 +101,13 @@ GIT commands
     git remote add origin https://github.com/pvdevops/groceryapp.git
     git push -u origin master
 
+    /* committing a changed file */
+    git add pom.xml
+    git commit -m "Added properties to pom.xml"
+    git remote add origin https://github.com/pvdevops/webapptest.git
+    git push origin master
+    
+
 
 HTTP Status Codes
 -----------------
