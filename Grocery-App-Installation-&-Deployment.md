@@ -7,6 +7,17 @@ Install jdk 1.8
 ----------------
     yum install java-1.8.0
     alternatives --config java   (choose the number for the jdk-1.8.0)
+    java -version
+    whereis java
+
+Install Maven
+-------------
+    sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
+    sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
+    sudo yum install -y apache-maven
+    mvn --version
+
+    mvn archetype:generate -DgroupId=com.mavenproj.webapp -DartifactId=webapptest -DarchetypeArtifactId=maven-archetype-webapp -DinteractiveMode=false
 
 Install tomcat 8 
 -----------------
