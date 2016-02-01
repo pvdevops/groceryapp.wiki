@@ -107,6 +107,21 @@ GIT commands
     git remote add origin https://github.com/pvdevops/webapptest.git
     git push origin master
     
+    git remote rm origin /* to remove origin link */
+
+    /* GIT access using SSH */
+    https://help.github.com/articles/generating-an-ssh-key/    
+    /* Run below in git bash shell to avoid entering username/password on git push */
+    git config --global user.name "pvdevops"
+    git config --global user.email "pvdevops@gmail.com"
+
+    /* Postbuild script in jenkins for pushing the .war file */
+    cd "C:\MyProjects\dockertestapp\"
+    xcopy "C:\Program Files (x86)\Jenkins\workspace\webapptest-build\target\webapptest.war" "C:\MyProjects\dockertestapp\" /s /y
+    git add webapptest.war
+    git commit -m "Updated war file"
+    git remote add dockertestapp git@github.com:pvdevops/dockertestapp.git 
+    git push dockertestapp master
 
 
 HTTP Status Codes
