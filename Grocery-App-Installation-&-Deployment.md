@@ -109,20 +109,40 @@ GIT commands
     
     git remote rm origin /* to remove origin link */
 
-    /* GIT access using SSH */
-    https://help.github.com/articles/generating-an-ssh-key/    
+    "C:\Program Files\Git\bin\sh.exe" -login -i /* log in to GIT Bash Shell from cmd.exe */
+
+    /* GIT access using SSH instead of HTTPS */
+    Every user needs to have ssh public/private key generated locally and added to github.com to be able to 
+    access github repositories using SSH.    
+    Refer: https://help.github.com/articles/generating-an-ssh-key/  
+    Note: One can set up the git user ssh key using GIT GUI on Windows as well:
+          Start -> Git GUI > Help > Show SSH Key > Generate Key (Do not give any passphrase) 
+                           > Copy the key to clipboard 
+          Go to github.com Account > Settings > SSH Keys > Add SSH Key (paste the key you copied to clipboard)
+      
     /* Run below in git bash shell to avoid entering username/password on git push */
     git config --global user.name "pvdevops"
     git config --global user.email "pvdevops@gmail.com"
 
-    /* Postbuild script in jenkins for pushing the .war file */
+    /* Postbuild script in jenkins for pushing the .war file to github */
+    Note: First run Jenkins service as the currently logged in user. By default jenkins runs as default system user - a Local System Account (C:\Windows\SysWOW64\config\systemprofile).
+          On Windows Start > services > Jenkins > Right Click > Properties > LogOn tab > This account
+          Here put the values as in: echo %USERDOMAIN%\%USERNAME%  example: ANITAPC\Welcome 
+          
     cd "C:\MyProjects\dockertestapp\"
     xcopy "C:\Program Files (x86)\Jenkins\workspace\webapptest-build\target\webapptest.war" "C:\MyProjects\dockertestapp\" /s /y
+    git config --global user.name "pvdevops"
+    git config --global user.email "pvdevops@gmail.com"
     git add webapptest.war
     git commit -m "Updated war file"
     git remote add dockertestapp git@github.com:pvdevops/dockertestapp.git 
     git push dockertestapp master
-
+   
+   Some useful links for setting up "jenkins git ssh key windows"
+     http://filipin.eu/2011/10/21/jenkins-windows-and-git.html
+     http://computercamp-cdwilson-us.tumblr.com/post/48589650930/jenkins-git-clone-via-ssh-on-windows-7-x64
+     http://opensourcetester.co.uk/2013/06/28/jenkins-windows-ssh/
+     http://antagonisticpleiotropy.blogspot.com/2012/08/running-jenkins-in-windows-with-regular.html
 
 HTTP Status Codes
 -----------------
