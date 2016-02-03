@@ -111,6 +111,7 @@ GIT commands
     git remote add origin https://github.com/pvdevops/webapptest.git
     git push origin master
     
+    git remote -v  /* View current remotes */
     git remote rm origin /* to remove origin link */
 
     "C:\Program Files\Git\bin\sh.exe" -login -i /* log in to GIT Bash Shell from cmd.exe */
