@@ -96,6 +96,9 @@ REST APIs
      DELETE: /* Deletes an existing item */
      http://52.7.198.214:8080/GroceryApp/itemservice/deleteitem/spinashz
 
+     Deployed on AWS as docker container using tutum
+     http://app.webap-mysql-stack.pvdevops.svc.tutum.io/GroceryApp/itemservice
+
 GIT commands
 -------------------------
     cd /c/Myprojects/GroceryApp
