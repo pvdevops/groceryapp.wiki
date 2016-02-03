@@ -1478,7 +1478,7 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
    docker volume create, ls, rm commands
    docker run -it -v /test-vol --name=voltainer ubuntu:15.04 /bin/bash 
                 /* creates test-vol directory under / of container */
-   docker inspect voltainer - shows the dir being stored under /var/lib/docker/vfs/dir/<hugestring mapping test-vol dir>/
+   docker inspect voltainer - shows the dir being stored under /var/lib/docker/volumes/<hugestring mapping test-vol dir>/
    docker run -it --volumes-from=voltainer ubuntu:15.04 /bin/bash
    docker run -v /data:/data  /* mounts data dir form host to mount point inside of a container */
    docker rm -v <container> /* deletes the volume in a container. Deleting just a container does not delete the volume */
@@ -1486,6 +1486,9 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
    Docker Volume Containers 
           docker create -v /dbdata --name dbdata training/postgres /bin/true
           docker run -d --volumes-from dbdata --name db1 training/postgres 
+   /* Removing dangling volumes */
+   docker volume ls -f dangling=true
+   docker volume rm $(docker volume ls -qf dangling=true)
 
     
  Docker Networking
@@ -1514,13 +1517,13 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
    Note: /etc/default/docker  DOCKER_OPTS="--insecure-registry debian8.docker.course:5000"
    docker run -d debian8.docker.course:5000/priv-test
 
- *Docker Hands-On
+ **Docker Hands-On
 
     docker pull tomcat:8-jre8
     docker build -t dockertest-app:0.1 .  
     docker run -it --rm -p 80:8080 tomcat:8-jre8
     docker run -d -p 80:8080 --name apachetest dockertest-app:0.1
- 
+    docker logs <container id> /* To view logs of even a dead container */
 
     docker exec -it <containerId> bash
     docker run --rm -v /var/run/docker.sock:/var/run/docker.sock nate/dockviz images -t  /* images tree */
