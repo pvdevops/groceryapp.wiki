@@ -66,6 +66,10 @@ SQL Dump and Commands
       PRIMARY KEY (`id`)
      ) AUTO_INCREMENT = 1001;
 
+    insert into item values (1001, 'spinash', 10.00);
+    insert into item values (1002, 'tomatoes', 20.00);
+    insert into item values (1003, 'potatoes', 30.00);
+
     select * from item;
  
 REST APIs
