@@ -152,6 +152,25 @@ GIT commands
      http://opensourcetester.co.uk/2013/06/28/jenkins-windows-ssh/
      http://antagonisticpleiotropy.blogspot.com/2012/08/running-jenkins-in-windows-with-regular.html
 
+
+Dockerizing Application
+-----------------------
+
+   /* docker-compose.yml for tutum Stack */
+   app:
+     image: 'pvdevops/dockertestapp:latest'
+     links:
+       - db
+   ports:
+     - '80:8080'
+   db:
+     image: 'pvdevops/mysqlservice:latest'
+     expose:
+       - '3306'
+
+   End-To-End Integration: 
+        Github:WebHooks/Service -> Docker Automated Build:Webhooks -> tutum(node->services->Triggers)
+
 HTTP Status Codes
 -----------------
     http://www.restapitutorial.com/httpstatuscodes.html
