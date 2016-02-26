@@ -168,6 +168,10 @@ Dockerizing Application
      expose:
        - '3306'
 
+   The pvdevops/dockertestapp image can be ran on a container with the host port 8090 mapped to the container exposed port    of 8080. Check if it is successfully deployed on the host 52.0.228.60 using below URL's: 
+   http://52.0.228.60:8090/sample   /* for the sample.war file *.
+   http://52.0.228.60:8090/webapptest   /* for the webapptest.war file *.
+
    End-To-End Integration: 
         Github:WebHooks/Service -> Docker Automated Build:Webhooks -> tutum(node->services->Triggers)
 
