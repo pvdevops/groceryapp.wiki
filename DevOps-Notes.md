@@ -1530,6 +1530,28 @@ docker -H <ipaddress>:2375 -H unix:///var/run/docker.sock -d &  /* Running docke
     
     Github:WebHooks/Service -> Docker Automated Build:Webhooks -> tutum(node->services->Triggers)
    
+docker-compose.yaml
+-------------------------
+db: 
+   image: mysql:5.6
+   environment:
+      - MYSQL_ALLOW_EMPTY_PASSWORD=no
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_USER=testuser
+      - MYSQL_PASSWORD=testuser
+      - MYSQL_DATABASE=groceryappdb
+   volumes:
+      - ./init:/docker-entrypoint-initdb.d
+   expose:
+      - "3306"
+app:
+   image: pvdevops/dockertestapp
+   links:
+     - db:mysql
+   ports:
+     - "80:8080"
+
+
 Docker Components - Docker Engines, Images, Containers, Registries & Repositories
 Docket registry - hub.docker.com
 
