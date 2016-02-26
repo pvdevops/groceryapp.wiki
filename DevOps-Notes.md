@@ -1551,6 +1551,9 @@ app:
    ports:
      - "80:8080"
 
+   The pvdevops/dockertestapp image can be ran on a container with the host port 8090 mapped to the container exposed port    of 8080. Check if it is successfully deployed on the host 52.0.228.60 using below URL's: 
+   http://52.0.228.60:8090/sample   /* for the sample.war file *.
+   http://52.0.228.60:8090/webapptest   /* for the webapptest.war file *.
 
 Docker Components - Docker Engines, Images, Containers, Registries & Repositories
 Docket registry - hub.docker.com
